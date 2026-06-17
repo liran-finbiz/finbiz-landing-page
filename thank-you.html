@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinBiz — Application Received</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Quicksand:wght@300..700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C5A059;
+      --gold-light: #d4b47a;
+      --slate-dark: #273238;
+      --slate: #1e2a30;
+      --white: #ffffff;
+      --text: #1a2328;
+      --cream: #f9f6f1;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--slate-dark);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 52px;
+      background: rgba(39,50,56,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(197,160,89,.1);
+      z-index: 100;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 34px;
+      height: 34px;
+      background: var(--gold);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--slate-dark);
+    }
+
+    .nav-logo-text {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--white);
+    }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background glow */
+    .bg-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(197,160,89,.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* Grid texture */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(197,160,89,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(197,160,89,.03) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(197,160,89,.2);
+      border-radius: 24px;
+      padding: 56px 52px;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      animation: cardIn .8s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(32px) scale(.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .check-wrap {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(197,160,89,.12);
+      border: 1.5px solid rgba(197,160,89,.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      animation: popIn .6s cubic-bezier(.22,1,.36,1) .2s both;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .check-wrap svg {
+      width: 32px;
+      height: 32px;
+      color: var(--gold);
+    }
+
+    .check-wrap svg path {
+      stroke-dasharray: 50;
+      stroke-dashoffset: 50;
+      animation: drawCheck .5s ease .6s forwards;
+    }
+
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      animation: fadeUp .7s ease .3s both;
+    }
+
+    .eyebrow-line {
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      opacity: .6;
+    }
+
+    .eyebrow-text {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    h1 {
+      font-family: 'Quicksand', sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      animation: fadeUp .8s ease .35s both;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .desc {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(255,255,255,.5);
+      line-height: 1.8;
+      margin-bottom: 36px;
+      animation: fadeUp .8s ease .45s both;
+    }
+
+    /* Steps */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 36px;
+      animation: fadeUp .8s ease .5s both;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-align: left;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(197,160,89,.12);
+      border: 1px solid rgba(197,160,89,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      font-size: 13px;
+      color: rgba(255,255,255,.6);
+      line-height: 1.5;
+    }
+
+    .step-text strong {
+      color: rgba(255,255,255,.9);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,.06);
+      margin: 0 0 28px;
+      animation: fadeUp .8s ease .55s both;
+    }
+
+    .btn-home {
+      display: inline-block;
+      padding: 15px 40px;
+      background: var(--gold);
+      color: var(--slate-dark);
+      font-family: 'Manrope', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 12px;
+      letter-spacing: .2px;
+      transition: all .3s cubic-bezier(.22,1,.36,1);
+      box-shadow: 0 8px 28px rgba(197,160,89,.35);
+      animation: fadeUp .8s ease .6s both;
+    }
+
+    .btn-home:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(197,160,89,.5);
+    }
+
+    .note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: rgba(255,255,255,.2);
+      animation: fadeUp .8s ease .65s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: rgba(255,255,255,.15);
+      border-top: 1px solid rgba(255,255,255,.05);
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      .card { padding: 40px 24px; border-radius: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-mark">F</div>
+      <span class="nav-logo-text">FINBIZ</span>
+    </a>
+  </nav>
+
+  <main>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <div class="card">
+      <div class="check-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Application Received</span>
+        <div class="eyebrow-line"></div>
+      </div>
+
+      <h1>You're <em>One Step</em><br>Away From Funded</h1>
+
+      <p class="desc">Your application has been submitted successfully. Our team is already reviewing your profile and matching you with the best offers.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <strong>Application Under Review</strong>
+            Our underwriting engine is scanning 630+ lenders for your profile right now.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <strong>Expect a Call Within 30 Minutes</strong>
+            A FinBiz funding specialist will reach out to present your options.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <strong>Funds in Your Account — Same Day</strong>
+            Once you sign, funds are wired directly to your business account.
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <a href="/" class="btn-home">Back to Home</a>
+
+      <p class="note">🔒 Your information is encrypted and protected. We will never sell your data.</p>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 FinBiz Capital LLC · All rights reserved
+  </footer>
+
+</body>
+</html>
